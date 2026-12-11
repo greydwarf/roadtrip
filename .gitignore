@@ -1,9 +1,35 @@
-HELP.md
-target/
-.mvn
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.scratch
 
-### Editors ###
-.vscode/
-.idea
+# Go build artifacts
+/bin/
+*.exe
+*.test
+*.out
 
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
 
+# Angular / Node
+web/node_modules/
+web/dist/
+web/.angular/
+web/coverage/
+coverage/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

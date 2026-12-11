@@ -1,0 +1,37 @@
+<main class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Roadtrip home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>roadtrip</span>
+    </a>
+    <span class="topbar-note">A playlist for the miles ahead</span>
+    @if (user) { <button class="account-button" type="button" (click)="signOut()">Sign out</button> }
+  </header>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <p class="eyebrow">Good trips have a soundtrack</p>
+    <h1 id="welcome-title">Make room for<br /><span>everyone’s songs.</span></h1>
+    <p class="intro">Plan a shared playlist with your crew. Suggest the songs you love, vote for the ones you want to hear, and hit the road together.</p>
+    @if (!user) {
+      <button type="button" (click)="signIn()">Sign in with Google <span aria-hidden="true">→</span></button>
+    } @else {
+      <p class="intro">Welcome, {{ user.name || user.email }}. Start a shared space for your group.</p>
+      <form (submit)="createTrip($event)">
+        <label for="trip-name">Trip name</label>
+        <div class="trip-form-row">
+          <input id="trip-name" name="trip-name" maxlength="100" required [(ngModel)]="tripName" placeholder="Summer in the mountains" />
+          <button type="submit" [disabled]="saving || !tripName.trim()">{{ saving ? 'Creating…' : 'Create trip' }} <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      @if (error) { <p class="error" role="alert">{{ error }}</p> }
+      @if (trips.length) {
+        <section class="trip-list" aria-labelledby="trips-heading">
+          <h2 id="trips-heading">Your trips</h2>
+          @for (trip of trips; track trip.id) { <article class="trip-card"><span class="trip-icon" aria-hidden="true">✳</span><strong>{{ trip.name }}</strong></article> }
+        </section>
+      }
+    }
+  </section>
+
+  <footer>Made for the long way round <span aria-hidden="true">✳</span></footer>
+</main>

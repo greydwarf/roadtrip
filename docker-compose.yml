@@ -1,0 +1,38 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      DATABASE_PATH: ${DATABASE_PATH:-/var/lib/roadtrip/roadtrip.db}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://${PUBLIC_DOMAIN:-localhost}}
+      YOUTUBE_TOKEN_ENCRYPTION_KEY: ${YOUTUBE_TOKEN_ENCRYPTION_KEY:?Set a 32-byte base64 key in .env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+    volumes:
+      - roadtrip_data:/var/lib/roadtrip
+    restart: unless-stopped
+
+volumes:
+  roadtrip_data:
+  caddy_data:
+  caddy_config:
